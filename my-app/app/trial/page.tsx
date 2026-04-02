@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
+import { cleanAIResponse } from "@/lib/clean-ai-response";
 
 type LeadProfile = {
   name?: string | null;
@@ -81,6 +82,21 @@ export default function TrialPage() {
     const nextField = qualification?.missingFields?.[0];
     return nextField ? `Next step: ask for ${nextField}.` : "Next step: continue conversation.";
   }, [qualification]);
+
+  const displayMessages = useMemo(() => {
+    return messages.flatMap((message) => {
+      if (message.role !== "assistant") {
+        return [message];
+      }
+
+      const cleanedText = cleanAIResponse(message.text);
+      if (!cleanedText) {
+        return [];
+      }
+
+      return [{ ...message, text: cleanedText }];
+    });
+  }, [messages]);
 
   async function startRecording() {
     setStatus("Requesting microphone...");
@@ -263,7 +279,7 @@ export default function TrialPage() {
           ) : null}
 
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto pr-1">
-            {messages.map((message, index) => (
+            {displayMessages.map((message, index) => (
               <div key={`${message.role}-${index}`} className="rounded-lg border border-red-900/60 bg-[#20100f]/80 p-3">
                 <div className="mb-1 text-xs font-bold uppercase tracking-widest text-red-300">{message.role}</div>
                 <p className="text-base leading-relaxed text-slate-100 md:text-lg">{message.text}</p>
