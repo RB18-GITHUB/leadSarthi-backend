@@ -24,6 +24,7 @@ Node.js backend for a multilingual lead qualification voice assistant using Sarv
 
 ```bash
 npm install
+npm --prefix my-app install
 cp .env.example .env
 npm run dev
 ```
@@ -34,13 +35,18 @@ Add your Sarvam API key to `.env`:
 SARVAM_API_KEY=your_real_key
 ```
 
-Then open the browser demo:
+Then open the frontend:
 
 ```text
 http://localhost:3000
 ```
 
-The demo page:
+Integrated runtime:
+
+- Frontend (`my-app`, Next.js): `http://localhost:3000`
+- Backend API (Express): `http://localhost:8000`
+
+The frontend:
 
 - asks for microphone access
 - records browser audio
@@ -105,20 +111,10 @@ Response shape:
 }
 ```
 
-## Frontend example flow
+## Frontend flow
 
-The browser demo is served from:
-
-- [`/Users/rb18/Documents/New project/public/index.html`](/Users/rb18/Documents/New%20project/public/index.html)
-- [`/Users/rb18/Documents/New project/public/app.js`](/Users/rb18/Documents/New%20project/public/app.js)
-- [`/Users/rb18/Documents/New project/public/styles.css`](/Users/rb18/Documents/New%20project/public/styles.css)
-
-If you open `http://localhost:3000`, you can:
-
-1. Click `Start Recording`
-2. Speak into the microphone
-3. Click `Stop & Send`
-4. Hear the AI reply voice and inspect transcript/lead data
+Use the animated Next.js frontend in `my-app` for recording and voice round-trips.
+Legacy static files in `public/` are not used as the active frontend.
 
 ## Notes
 

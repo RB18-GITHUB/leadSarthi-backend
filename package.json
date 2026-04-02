@@ -5,13 +5,18 @@
   "type": "module",
   "main": "src/server.js",
   "scripts": {
-    "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "dev:backend": "PORT=8000 node --watch src/server.js",
+    "dev:frontend": "npm --prefix my-app run dev",
+    "dev": "concurrently -k \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "start:backend": "PORT=8000 node src/server.js",
+    "start:frontend": "npm --prefix my-app run start",
+    "start": "npm run start:backend"
   },
   "engines": {
     "node": ">=20.0.0"
   },
   "dependencies": {
+    "concurrently": "^9.1.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",

@@ -4,7 +4,7 @@ dotenv.config();
 
 export const env = {
   nodeEnv: process.env.NODE_ENV || "development",
-  port: Number(process.env.PORT || 3000),
+  port: Number(process.env.PORT || 8000),
   sarvamApiKey: process.env.SARVAM_API_KEY || "",
   sarvamBaseUrl: process.env.SARVAM_BASE_URL || "https://api.sarvam.ai",
   sttModel: process.env.SARVAM_STT_MODEL || "saaras:v3",
